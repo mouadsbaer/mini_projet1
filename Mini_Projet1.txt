@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    // Déclaration de 5 variables où on va stocker les notes :
+    float n[5];
+    int i;
+    //Déclaration des variables nécessaires pour utiliser :
+    float total, moyenne, note_max, note_min;
+    total = 0;
+    note_max = 0;
+    note_min= 100;
+    for(i=0;i<5;i++){
+        printf("veuillez saisir la note%d : \n", i+1);
+        scanf("%f", &n[i]);
+        total = total + n[i];
+        // Détermination de la note la plus haute
+        if(n[i]> note_max)
+            note_max = n[i];
+
+        // Détermination de la note la plus basse
+        if(n[i] < note_min)
+            note_min = n[i];
+    }
+    // calcul de moyenne :
+    moyenne = total / 5;
+
+
+    //L'affichage du rapport complet :
+    printf(" Rapport Complet:\n");
+    printf("note 1 = %.2f\t", n[0]);
+    printf("note 2 = %.2f\n", n[1]);
+    printf("note 3 = %.2f\t", n[2]);
+    printf("note 4 = %.2f\n", n[3]);
+    printf("note 5 = %.2f\n", n[4]);
+
+    printf("---------------------------------------------------------\n");
+    printf("votre total des notes est : %.2f\n", total);
+    printf("votre moyenne est : %.2f\n", moyenne);
+    printf("la note la plus haute est : %.2f\n", note_max);
+    printf("la note la plus basse est : %.2f\n", note_min);
+    //L'attribution de mention globale en fonction de la moyenne:
+    printf("votre mention glogal est : ");
+    if(moyenne >= 90)
+        printf("Excellent\n");
+    else if(moyenne < 90 && moyenne >= 80)
+        printf("Tres bien\n");
+    else if(moyenne < 80 && moyenne >= 70)
+        printf("bien\n");
+    else if(moyenne < 70 && moyenne >= 60)
+        printf("passable\n");
+    else
+        printf("Echec\n");
+
+
+    if(moyenne>= 50)
+        printf("!!! felicitations, vous avez reussi !!!\n");
+    else
+        printf("!!! malheuresement, vous avez echoue !!!\n");
+    return 0;
+}
